@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" class="js">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0a0a0a" />
   <meta name="color-scheme" content="dark light" />
-  <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 
   <title>Felix Kwan — Business &amp; Data Analyst | Christchurch, NZ</title>
   <meta name="title" content="Felix Kwan — Business &amp; Data Analyst | Christchurch, NZ" />
@@ -31,7 +31,7 @@
   <meta name="twitter:image:alt" content="Felix Kwan — Business &amp; Data Analyst, Christchurch NZ." />
 
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23b91c2c'/><text x='50' y='50' dominant-baseline='central' text-anchor='middle' font-family='Sora,Inter,sans-serif' font-size='52' font-weight='800' fill='%23ffffff'>FK</text></svg>" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23b91c2c'/><text x='50' y='50' dominant-baseline='central' text-anchor='middle' font-family='Sora,Inter,sans-serif' font-size='52' font-weight='800' fill='%23ffffff'>FK</text></svg>" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="preload" as="image" href="portrait.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -47,7 +47,7 @@
     "image": "https://www.kwanfelix.me/portrait.jpg",
     "jobTitle": "Business & Data Analyst",
     "email": "mailto:kwanfelixp@gmail.com",
-    "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Canterbury" },
+    "alumniOf": [{ "@type": "CollegeOrUniversity", "name": "University of Canterbury" }, { "@type": "CollegeOrUniversity", "name": "BINUS University" }],
     "address": { "@type": "PostalAddress", "addressLocality": "Christchurch", "addressCountry": "New Zealand" },
     "knowsAbout": ["Business Information Systems","Power BI","SQL","ServiceNow","Data Analytics","Leadership"],
     "sameAs": ["https://www.linkedin.com/in/kwanfelix/","https://github.com/felixkwan2901"]
@@ -167,7 +167,7 @@
     .polaroid img { width: 100%; height: 100%; object-fit: cover; border-radius: 2px; }
     .polaroid .cap { position: absolute; bottom: 10px; left: 0; right: 0; text-align: center; font-family: 'Caveat',cursive; font-size: 1.15rem; color: #3a3a3a; }
 
-    .photo-1 { top: 14px; left: 3%; width: 232px; transform: translate(var(--px,0px),var(--py,0px)) rotate(-5deg); z-index: 2; padding-bottom: 70px; transition: transform .25s ease-out; }
+    .photo-1 { top: 14px; left: 3%; width: 232px; transform: translate(var(--px,0px),var(--py,0px)) rotate(-5deg); z-index: 2; padding-bottom: 88px; transition: transform .25s ease-out; }
     .photo-1 img { height: 248px; }
     .photo-1 .cap { line-height: 1.18; bottom: 12px; font-size: 1.18rem; }
 
@@ -227,6 +227,8 @@
     /* dot indicators */
     .cdots { display: flex; justify-content: center; gap: 8px; margin-top: 6px; }
     .cdot { width: 8px; height: 8px; padding: 0; border: none; border-radius: 50%; background: var(--border); cursor: pointer; transition: width .3s, background .3s; }
+    .cdot { position: relative; }
+    .cdot::after { content: ""; position: absolute; inset: -12px -4px; }
     .cdot:hover { background: color-mix(in srgb,#3b82f6 55%, var(--border)); }
     .cdot.active { width: 22px; border-radius: 5px; background: #3b82f6; }
     .work-card { border-radius: 18px; border: 1px solid var(--border); background: var(--panel); overflow: hidden; position: relative; transition: transform .4s cubic-bezier(.2,.7,.3,1), border-color .35s, box-shadow .35s; transform-style: preserve-3d; will-change: transform; }
@@ -261,12 +263,12 @@
 
     /* ===== project detail modal ===== */
     .pm-overlay { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 22px; background: rgba(5,8,16,.62); backdrop-filter: blur(6px); opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s; }
-    .pm-overlay.open { opacity: 1; visibility: visible; }
-    .pm-dialog { --accent:#3b82f6; position: relative; width: min(680px,100%); max-height: 88vh; overflow: auto; background: var(--panel); border: 1px solid var(--border-2); border-radius: 20px; box-shadow: 0 40px 90px -20px rgba(0,0,0,.7); transform: translateY(24px) scale(.97); opacity: 0; transition: transform .4s cubic-bezier(.2,.8,.2,1), opacity .4s; }
+    .pm-overlay.open { opacity: 1; visibility: visible; transition: opacity .3s ease, visibility 0s; }
+    .pm-dialog { --accent:#3b82f6; position: relative; width: min(680px,100%); max-height: 88vh; overflow: auto; background: var(--bg-soft); border: 1px solid var(--border-2); border-radius: 20px; box-shadow: 0 40px 90px -20px rgba(0,0,0,.7); transform: translateY(24px) scale(.97); opacity: 0; transition: transform .4s cubic-bezier(.2,.8,.2,1), opacity .4s; }
     .pm-overlay.open .pm-dialog { transform: none; opacity: 1; }
     .pm-hero { position: relative; height: 220px; overflow: hidden; border-radius: 20px 20px 0 0; }
     .pm-hero img { width: 100%; height: 100%; object-fit: cover; }
-    .pm-hero::after { content:''; position: absolute; inset: 0; background: linear-gradient(to top, var(--panel), transparent 55%); }
+    .pm-hero::after { content:''; position: absolute; inset: 0; background: linear-gradient(to top, var(--bg-soft), transparent 55%); }
     .pm-close { position: absolute; top: 14px; right: 14px; z-index: 3; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: rgba(8,12,24,.5); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,.25); cursor: pointer; transition: transform .25s, background .25s; }
     .pm-close:hover { transform: rotate(90deg); background: rgba(8,12,24,.8); }
     .pm-body { padding: 6px 26px 28px; }
@@ -285,24 +287,24 @@
     .pm-links a:hover { transform: translateY(-2px); }
 
     /* ===== All-projects list modal ===== */
-    .ap-dialog { position: relative; width: min(560px,100%); max-height: 86vh; overflow: auto; background: var(--panel); border: 1px solid var(--border-2); border-radius: 20px; box-shadow: 0 40px 90px -20px rgba(0,0,0,.7); transform: translateY(24px) scale(.97); opacity: 0; transition: transform .4s cubic-bezier(.2,.8,.2,1), opacity .4s; }
+    .ap-dialog { position: relative; width: min(560px,100%); max-height: 86vh; overflow: auto; background: var(--bg-soft); border: 1px solid var(--border-2); border-radius: 20px; box-shadow: 0 40px 90px -20px rgba(0,0,0,.7); transform: translateY(24px) scale(.97); opacity: 0; transition: transform .4s cubic-bezier(.2,.8,.2,1), opacity .4s; }
     .pm-overlay.open .ap-dialog { transform: none; opacity: 1; }
-    .ap-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 22px 24px 14px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--panel); z-index: 2; border-radius: 20px 20px 0 0; }
+    .ap-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 22px 24px 14px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--bg-soft); z-index: 2; border-radius: 20px 20px 0 0; }
     .ap-head h3 { font-family: 'Inter', sans-serif; font-size: 1.2rem; font-weight: 800; }
     .ap-head .ap-count { font-size: .76rem; color: var(--text-3); font-weight: 600; }
     .ap-close { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: var(--text-2); background: color-mix(in srgb, var(--text) 6%, transparent); border: 1px solid var(--border); cursor: pointer; transition: transform .25s, color .25s; flex-shrink: 0; }
     .ap-close:hover { transform: rotate(90deg); color: var(--text); }
     .ap-list { padding: 10px; display: grid; gap: 6px; }
-    .ap-item { --accent:#3b82f6; display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 12px; border: 1px solid transparent; border-radius: 14px; background: transparent; cursor: pointer; transition: background .22s, border-color .22s, transform .22s; }
+    .ap-item { --accent:#3b82f6; display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 12px; border: 1px solid transparent; border-radius: 14px; background: transparent; color: var(--text); font-family: inherit; cursor: pointer; transition: background .22s, border-color .22s, transform .22s; }
     .ap-item:hover, .ap-item:focus-visible { background: color-mix(in srgb, var(--accent) 8%, transparent); border-color: color-mix(in srgb, var(--accent) 30%, transparent); transform: translateX(3px); outline: none; }
     .ap-thumb { width: 64px; height: 48px; flex-shrink: 0; border-radius: 10px; object-fit: cover; border: 1px solid var(--border); }
     .ap-info { flex: 1; min-width: 0; }
-    .ap-cat { font-size: .62rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
-    .ap-title { font-weight: 700; font-size: .94rem; margin: 2px 0; }
+    .ap-cat { display: block; font-size: .62rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+    .ap-title { display: block; font-weight: 700; font-size: .94rem; margin: 2px 0; }
     .ap-sub { font-size: .78rem; color: var(--text-3); line-height: 1.4; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
     .ap-go { flex-shrink: 0; color: var(--accent); opacity: .7; transition: transform .22s, opacity .22s; }
     .ap-item:hover .ap-go { transform: translateX(3px); opacity: 1; }
-    .vt { background: none; border: none; cursor: pointer; font-family: inherit; }
+    .vt { padding: 8px 0; background: none; border: none; cursor: pointer; font-family: inherit; }
 
     /* achievements & certifications */
     .ach-head { text-align: center; max-width: 640px; margin: 0 auto; }
@@ -334,6 +336,8 @@
     .cert-issuer { color: var(--text-2); font-size: .8rem; margin-top: 4px; }
     .cert-issuer b { color: var(--text); font-weight: 600; }
     .cert-verify { display: inline-flex; align-items: center; gap: 4px; margin-top: 7px; font-size: .74rem; font-weight: 600; color: var(--accent); text-decoration: none; opacity: .85; transition: opacity .2s, gap .2s; }
+    .cert-verify { position: relative; }
+    .cert-verify::after { content: ""; position: absolute; inset: -8px -10px; }
     .cert-verify:hover { opacity: 1; gap: 7px; }
     .cert-verify svg { width: 12px; height: 12px; }
     .cert-badge { flex-shrink: 0; align-self: flex-start; font-size: .68rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); padding: 4px 9px; border-radius: 999px; background: color-mix(in srgb,var(--accent) 14%,transparent); border: 1px solid color-mix(in srgb,var(--accent) 35%,transparent); }
@@ -461,10 +465,10 @@
     .trot { display: inline-flex; position: relative; overflow: hidden; vertical-align: baseline; padding: 3px 11px; border-radius: 9px; white-space: nowrap; color: #fff; font-weight: 700; background: var(--blue); box-shadow: 0 6px 18px -8px rgba(59,130,246,.8); transition: width .5s cubic-bezier(.34,1.25,.64,1); }
     .trot-word { display: inline-flex; }
     .trot-ch { display: inline-block; }
-    .trot-word.in .trot-ch { animation: trotIn .55s cubic-bezier(.34,1.45,.64,1) both; animation-delay: calc(var(--i) * 22ms); }
+    .trot-word.in .trot-ch { animation: trotIn .55s cubic-bezier(.34,1.45,.64,1) both; animation-delay: calc(var(--i) * 22ms + 380ms); }
     .trot-word.out { position: absolute; left: 11px; top: 3px; }
     .trot-word.out .trot-ch { animation: trotOut .35s cubic-bezier(.55,0,.75,0) both; animation-delay: calc(var(--i) * 14ms); }
-    @keyframes trotIn { from { transform: translateY(115%); } to { transform: none; } }
+    @keyframes trotIn { from { transform: translateY(140%); } to { transform: none; } }
     @keyframes trotOut { to { transform: translateY(-125%); } }
 
     /* Letter Swap Hover — nav links */
@@ -542,7 +546,7 @@
       .contact-card { padding: 44px 22px; }
       .photo-2 { display: none; }
       .collage { height: 370px; margin-top: 40px; }
-      .photo-1 { width: 196px; left: 0; padding-bottom: 60px; }
+      .photo-1 { width: 196px; left: 0; padding-bottom: 80px; }
       .photo-1 img { height: 206px; }
       .photo-1 .cap { font-size: 1.05rem; }
       .lanyard { width: 176px; right: 0; top: -28px; }
@@ -675,10 +679,118 @@
     .footer-links a:hover, .footer-links a:focus-visible { color: var(--on-ink); }
     .ls-c::after { color: var(--text); }
     .nav-links a::after { height: 1px; }
+    /* the Tableau wordmark is dark navy: show it in white on the dark theme */
+    [data-theme="dark"] img[src$="_tableau.svg"] { filter: brightness(0) invert(1) !important; }
+
+    /* education */
+    .pad-tight-t { padding-top: 0; }
+    .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 40px; }
+    .edu-card { padding: 28px; border: 1px solid var(--border); border-radius: var(--r); background: var(--panel); }
+    .edu-date { font-size: .74rem; font-weight: 600; letter-spacing: .14em; color: var(--text-3); margin-bottom: 12px; }
+    .edu-card h3 { font-family: var(--serif); font-weight: 400; font-size: 1.45rem; line-height: 1.2; }
+    .edu-org { font-size: .9rem; font-weight: 600; color: var(--text-2); margin: 6px 0 12px; }
+    .edu-card p { font-size: .92rem; color: var(--text-2); }
+
+    /* small screens: show job dates, and fit more on each screen */
+    @media (max-width: 1000px) {
+      .tl-rail { display: block; min-height: 0; padding: 0; }
+      .tl-tape { padding: 0; letter-spacing: .12em; font-size: .76rem; }
+      .tl-tape br { display: none; }
+    }
+    @media (max-width: 760px) { .edu-grid { grid-template-columns: 1fr; margin-top: 28px; } }
+    @media (max-width: 560px) {
+      .pad { padding: 60px 0; }
+      .pad-tight-t { padding-top: 0; }
+      .pad-tight-b { padding-bottom: 20px; }
+      .hero { padding-bottom: 36px; }
+      .hero-cta { flex-wrap: nowrap; }
+      .hero-cta .btn { flex: 1; justify-content: center; padding: 15px 8px; letter-spacing: .08em; white-space: nowrap; }
+      .hero-cta .btn svg { display: none; }
+      .hero-stats { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 14px; }
+      .hnum { font-size: 1.6rem; white-space: nowrap; }
+      .about-focus { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .focus-card { padding: 16px; }
+      .focus-card h3 { font-size: .98rem; margin-bottom: 8px; line-height: 1.25; }
+      .cert-grid { gap: 10px; }
+      .cert-card { padding: 14px; }
+      .cert-badge { display: none; }
+      .timeline { gap: 30px; margin-top: 34px; }
+      .tl-item { grid-template-columns: 84px minmax(0,1fr); gap: 6px 16px; max-width: none; }
+      .tl-photo { grid-column: 1; grid-row: 1 / span 2; align-self: start; }
+      .tl-photo .pic { height: 84px; }
+      .tl-photo .fit-blur > img { object-fit: cover !important; }
+      .tl-rail { grid-column: 2; grid-row: 1; }
+      .tl-card { grid-column: 2; grid-row: 2; padding: 0; border: 0; background: none; overflow: visible; }
+      .tl-card::before, .tl-tags { display: none; }
+      .tl-card h3 { font-size: 1.3rem; }
+      .tl-card p { margin-bottom: 0; }
+      .edu-card { padding: 20px; }
+      .skills-grid { grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 30px; }
+      .skill { padding: 16px 6px; }
+    }
+    /* ===== work: four large cards ===== */
+    .wk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 44px 28px; }
+    .wk { position: relative; }
+    .wk-img { aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--border); border-radius: var(--r); background: var(--bg-soft); }
+    .wk-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.3,1); }
+    .wk:hover .wk-img img { transform: scale(1.03); }
+    .wk-body { padding: 18px 2px 0; }
+    .wk-cat { font-size: .8rem; color: var(--text-3); margin-bottom: 6px; }
+    .wk h3 { font-family: var(--serif); font-weight: 400; font-size: 1.6rem; line-height: 1.2; }
+    .wk-open { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+    .wk-open::after { content: ""; position: absolute; inset: 0; }
+    .wk-open:focus-visible { outline: none; }
+    .wk:has(.wk-open:focus-visible) { outline: 2px solid var(--ink); outline-offset: 8px; }
+    .wk-result { font-size: 1.02rem; color: var(--text); margin-top: 8px; }
+    .wk-more { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; font-size: .88rem; font-weight: 600; color: var(--text-2); transition: gap .25s, color .25s; }
+    .wk:hover .wk-more { gap: 12px; color: var(--text); }
+
+    .pm-body p.pm-result { font-family: var(--serif); font-size: 1.25rem; line-height: 1.35; color: var(--text); margin-bottom: 14px; }
+    .pm-next { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; width: 100%; margin-top: 26px; padding: 18px 0 0; border: 0; border-top: 1px solid var(--border); background: none; color: var(--text); font: 600 .95rem 'Inter', sans-serif; text-align: left; cursor: pointer; }
+    .pm-next span { flex-basis: 100%; font-size: .8rem; font-weight: 400; color: var(--text-3); }
+
+    .mail-btn { display: inline-flex; align-items: stretch; max-width: 100%; margin-bottom: 22px; padding: 0; border: 1px solid var(--border-2); border-radius: var(--r); background: none; color: var(--text); font: 600 1.05rem 'Inter', sans-serif; cursor: pointer; overflow: hidden; }
+    .mail-addr { padding: 16px 20px; }
+    .mail-do { display: grid; place-items: center; min-width: 124px; padding: 16px 18px; background: var(--ink); color: var(--on-ink); font-size: .88rem; }
+    .form-toggle { margin-top: 26px; }
+    .form-toggle summary { display: inline-block; padding: 10px; font-size: .92rem; color: var(--text-2); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; list-style: none; }
+    .form-toggle summary::-webkit-details-marker { display: none; }
+    .form-toggle .contact-form { margin-top: 18px; }
+    button.btn { font-family: inherit; color: var(--text); }
+
+    /* headline lines rise into view once */
+    .hero h1 .ln { display: block; overflow: hidden; padding: 0 .06em .12em; margin: 0 -.06em -.12em; }
+    .hero h1 .ln > span { display: inline-block; animation: lnUp .9s cubic-bezier(.2,.8,.2,1) both; }
+    .hero h1 .ln + .ln > span { animation-delay: .12s; }
+    @keyframes lnUp { from { transform: translateY(110%); } }
+    @media (prefers-reduced-motion: reduce) { .hero h1 .ln > span { animation: none; } }
+
+    .collage .work-pin { right: -4%; bottom: 14px; width: 272px; padding: 10px 10px 40px; border: 0; z-index: 3; display: block; cursor: pointer; transform: rotate(-3deg); transition: transform .3s ease-out; }
+    .work-pin:hover { transform: rotate(0) scale(1.03); }
+    .work-pin img { display: block; height: auto; aspect-ratio: 16 / 9; }
+    .work-pin .cap { bottom: 7px; }
+    .pm-hero img { filter: none; }
+    .pm-ba { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--border); margin-bottom: 18px; }
+    .pm-ba:empty, .pm-shots:empty { display: none; }
+    .pm-ba > div { padding: 14px 16px; font-size: .94rem; line-height: 1.45; color: var(--text-2); }
+    .pm-ba > div + div { border-left: 1px solid var(--border); color: var(--text); font-weight: 500; }
+    .pm-ba span { display: block; margin-bottom: 4px; font-size: .78rem; font-weight: 600; color: var(--text-3); }
+    .pm-shots { margin: 18px 0 4px; }
+    .pm-shots img { width: 100%; height: auto; border: 1px solid var(--border); }
+    .pm-shots figcaption { margin-top: 8px; font-size: .84rem; color: var(--text-3); }
+    @media (max-width: 1000px) { .collage .work-pin { width: 212px; right: 0; bottom: 4px; } }
+    @media (max-width: 560px) { .collage .work-pin { display: none; } }
+    @media (max-width: 760px) { .wk-grid { grid-template-columns: 1fr; gap: 34px; } .wk h3 { font-size: 1.4rem; } .wk-body { padding-top: 14px; } }
+    @media (max-width: 560px) {
+      /* laid out wider, then scaled down, so the badge sits beside the photo instead of over it */
+      .collage { width: calc(100% / .82); max-width: 420px; height: 330px; margin: 34px 0 0; scale: .82; transform-origin: top left; }
+      .mail-btn { flex-direction: column; width: 100%; }
+      .mail-addr { padding: 14px 10px; }
+    }
   </style>
 </head>
 <body>
-  <a class="skip" href="#about">Skip to content</a>
+  <a class="skip" href="#work">Skip to content</a>
   <div class="scroll-progress" id="scrollProgress"></div>
   <button class="to-top" id="toTop" aria-label="Back to top" title="Back to top">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
@@ -689,10 +801,10 @@
     <div class="inner">
       <a href="#home" class="brand">Felix Kwan</a>
       <div class="nav-links" id="navLinks">
-        <a href="#about">About</a>
         <a href="#work">Work</a>
-        <a href="#achievements">Awards</a>
+        <a href="#about">About</a>
         <a href="#experience">Experience</a>
+        <a href="#achievements">Awards</a>
         <a href="#volunteer">Volunteer</a>
         <a href="#contact">Contact</a>
       </div>
@@ -720,20 +832,20 @@
       <div class="hero-grid">
         <div class="hero-copy reveal">
           <div class="kia">Kia Ora! 👋</div>
-          <h1>Felix<br/>Kwan</h1>
+          <h1><span class="ln"><span>Felix</span></span> <span class="ln"><span>Kwan</span></span></h1>
           <p class="role"><b>Business &amp; Data Analyst</b><br/>Master of BIS · University of Canterbury</p>
-          <p class="hero-type">I'm a <span class="trot" id="textRotate" role="text"></span></p>
-          <p class="tagline">I build dashboards and automation that turn business data into decisions.</p>
+          <p class="hero-type">I'm a <span class="trot" id="textRotate" role="img"></span></p>
+          <p class="tagline">I turn slow, manual reporting into live dashboards people use every day.</p>
           <div class="hero-cta">
             <a href="#work" class="btn btn-primary magnetic">View My Work
               <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
             </a>
-            <a href="#experience" class="btn btn-ghost magnetic">Learn More</a>
+            <button type="button" class="btn btn-ghost magnetic" data-copy-email><span aria-live="polite">Copy my email</span></button>
           </div>
           <div class="hero-stats reveal">
             <div class="hstat"><span class="hnum">2d → 1h</span><span class="hlbl">Reporting cycle cut</span></div>
-            <div class="hstat"><span class="hnum" data-count="2" data-suffix="×">0</span><span class="hlbl">Trading comp winner</span></div>
-            <div class="hstat"><span class="hnum" data-count="3">0</span><span class="hlbl">Client consulting projects</span></div>
+            <div class="hstat"><span class="hnum" data-count="2" data-suffix="×">2×</span><span class="hlbl">Trading comp winner</span></div>
+            <div class="hstat"><span class="hnum" data-count="3">3</span><span class="hlbl">Client consulting projects</span></div>
           </div>
         </div>
 
@@ -766,11 +878,34 @@
             <img src="trading.webp" alt="UC Trading Competition" width="151" height="130" />
             <div class="cap hand">UC Trading Comp</div>
           </div>
+
+          <!-- a real project, opens its window -->
+          <button type="button" class="pin polaroid work-pin" id="workPin" aria-haspopup="dialog">
+            <span class="tape"></span>
+            <img src="tableau-road-safety.webp" alt="My Tableau map of serious road injury rates by New Zealand region" width="1280" height="720" />
+            <span class="cap hand">My live Tableau map →</span>
+          </button>
         </div>
       </div>
 
     </div>
   </header>
+
+  <!-- FEATURED WORK -->
+  <section class="pad pad-tight-b" id="work">
+    <div class="wrap">
+      <div class="work-head reveal">
+        <div>
+          <div class="eyebrow">Selected Projects</div>
+          <h2 class="section-title">Featured Work</h2>
+        </div>
+        <button type="button" class="vt" id="allProjBtn" aria-haspopup="dialog"><span id="allProjLabel">View all projects</span>
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </button>
+      </div>
+      <div class="wk-grid" id="workGrid"><!-- the first four projects in the PROJECTS list, drawn by JS --></div>
+    </div>
+  </section>
 
   <!-- MARQUEE (fancy: simple marquee, scroll-velocity reactive) -->
   <div class="mq-band" aria-hidden="true">
@@ -830,29 +965,108 @@
     </div>
   </section>
 
-  <!-- FEATURED WORK -->
-  <section class="pad pad-tight-b" id="work">
+  <!-- EXPERIENCE -->
+  <section class="pad" id="experience">
     <div class="wrap">
-      <div class="work-head reveal">
-        <div>
-          <div class="eyebrow">Selected Projects</div>
-          <h2 class="section-title">Featured Work</h2>
-        </div>
-        <button type="button" class="vt" id="allProjBtn" aria-haspopup="dialog">View all projects
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-        </button>
+      <div class="reveal">
+        <div class="eyebrow">Experience</div>
+        <h2 class="section-title">My journey so far</h2>
+        <p class="hand-sub">Different roles. One purpose.</p>
+        <p class="section-sub">Each role has sharpened how I work with data, systems, and people — across New Zealand and Indonesia.</p>
       </div>
-      <div class="carousel reveal" data-carousel data-autoscroll>
-        <button type="button" class="wc-nav prev" aria-label="Previous projects" disabled>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-        </button>
-        <div class="carousel-track work-grid" id="workGrid"><!-- cards rendered from the PROJECTS list in JS --></div>
-        <button type="button" class="wc-nav next" aria-label="More projects">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
-        </button>
-        <div class="cdots" role="group" aria-label="Choose slide"></div>
-      </div>
+      <div class="timeline">
 
+        <div class="tl-item reveal" style="--accent:#0ea5e9">
+          <div class="tl-rail"><span class="tl-tape">2026 – <br/>Present</span><span class="tl-dot"></span></div>
+          <div class="tl-photo"><span class="ttape"></span><div class="pic"><img src="cde-dashboard-card.webp" alt="Operations dashboard built at Cassidy Davies Electrical" loading="lazy"/></div><span class="tcap">Cassidy Davies</span></div>
+          <div class="tl-card">
+            <h3>Business Systems Analyst Intern</h3>
+            <div class="tl-org">Cassidy Davies Electrical · Belfast, Christchurch</div>
+            <p>Built a live operations dashboard for job costs, margins and claims, and automated the reporting behind it, so a two-day export now takes under an hour.</p>
+            <div class="tl-tags"><span>Business Analysis</span><span>Automation</span><span>Dashboards</span></div>
+          </div>
+        </div>
+
+        <div class="tl-item reveal" style="--accent:#3b82f6">
+          <div class="tl-rail"><span class="tl-tape">2026 – <br/>Present</span><span class="tl-dot"></span></div>
+          <div class="tl-photo"><span class="ttape"></span><div class="pic"><img src="hero-bg.webp" alt="Tuakana student community" loading="lazy"/></div><span class="tcap">Tuakana</span></div>
+          <div class="tl-card">
+            <h3>Tuakana — Evaluation &amp; Student Insight</h3>
+            <div class="tl-org">University of Canterbury · Christchurch</div>
+            <p>Supporting international students through their academic and cultural transition to UC.</p>
+            <div class="tl-tags"><span>Mentoring</span><span>Leadership</span><span>Community Engagement</span></div>
+          </div>
+        </div>
+
+        <div class="tl-item reveal" style="--accent:#22c55e">
+          <div class="tl-rail"><span class="tl-tape">2025 – <br/>Present</span><span class="tl-dot"></span></div>
+          <div class="tl-photo"><span class="ttape"></span><div class="pic"><img src="chemist-warehouse.webp" alt="Felix with the Chemist Warehouse team" loading="lazy"/></div><span class="tcap">Chemist Warehouse</span></div>
+          <div class="tl-card">
+            <h3>Pharmacy Assistant</h3>
+            <div class="tl-org">Chemist Warehouse · Northwood, Christchurch</div>
+            <p>Stock receiving, inventory accuracy and POS data entry, resolving pricing and stock discrepancies.</p>
+            <div class="tl-tags"><span>Attention to Detail</span><span>Problem Solving</span><span>Teamwork</span></div>
+          </div>
+        </div>
+
+        <div class="tl-item reveal" style="--accent:#f59e0b">
+          <div class="tl-rail"><span class="tl-tape">2022 – <br/>2025</span><span class="tl-dot"></span></div>
+          <div class="tl-photo"><span class="ttape"></span><div class="pic"><img src="multisarana.webp" alt="CV. Multi Sarana Teknik website" loading="lazy"/></div><span class="tcap">Multi Sarana</span></div>
+          <div class="tl-card">
+            <h3>Assistant Manager</h3>
+            <div class="tl-org">CV. Multi Sarana · Bandung, Indonesia</div>
+            <p>Ran online marketplaces and overseas suppliers (China, Korea, Germany), keeping inventory and pricing aligned.</p>
+            <div class="tl-tags"><span>E-commerce</span><span>Supplier Management</span><span>Operations</span></div>
+          </div>
+        </div>
+
+        <div class="tl-item reveal" style="--accent:#14b8a6">
+          <div class="tl-rail"><span class="tl-tape">2020 – <br/>2022</span><span class="tl-dot"></span></div>
+          <div class="tl-photo"><span class="ttape"></span><div class="pic"><img src="allianz.webp" class="pos-top" alt="Felix during his role at Allianz Life Indonesia" loading="lazy"/></div><span class="tcap">Allianz Life</span></div>
+          <div class="tl-card">
+            <h3>Insurance Staff → Business Partner</h3>
+            <div class="tl-org">PT. Allianz Life Indonesia Tbk · Bandung</div>
+            <p>Managed client data and policies, then promoted to Business Partner leading two staff.</p>
+            <div class="tl-tags"><span>Client Data</span><span>Sales Analysis</span><span>Leadership</span></div>
+          </div>
+        </div>
+
+        <div class="tl-item reveal" style="--accent:#ef4444">
+          <div class="tl-rail"><span class="tl-tape">2017 – <br/>2020</span><span class="tl-dot"></span></div>
+          <div class="tl-photo"><span class="ttape"></span><div class="pic"><img src="chitose.webp" alt="Felix presenting at PT Chitose International" loading="lazy"/></div><span class="tcap">Chitose Intl</span></div>
+          <div class="tl-card">
+            <h3>Marketing Officer</h3>
+            <div class="tl-org">PT. Chitose International Tbk · Cimahi, Indonesia</div>
+            <p>Ran government procurement events and onboarded clients to e-catalogue systems, consistently hitting sales targets.</p>
+            <div class="tl-tags"><span>Event Management</span><span>Procurement</span><span>Sales</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="pad pad-tight-t" id="education">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="eyebrow">Education</div>
+        <h2 class="section-title">Where I studied</h2>
+      </div>
+      <div class="edu-grid">
+        <div class="edu-card reveal">
+          <div class="edu-date">2025 – 2026</div>
+          <h3>Master of Business Information Systems</h3>
+          <div class="edu-org">University of Canterbury · Christchurch, New Zealand</div>
+          <p>Includes client work with Syft Technologies and Fuel50, and the UC Global Leadership Programme.</p>
+        </div>
+        <div class="edu-card reveal">
+          <div class="edu-date">2018 – 2020</div>
+          <h3>Master’s Degree in Management</h3>
+          <div class="edu-org">BINUS University · Jakarta, Indonesia</div>
+          <p>GPA 3.7 / 4.0. First author of “E-HRM: Pain or Gain for HRM Effectiveness”, a peer-reviewed study in Jurnal TAM (2019).</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -862,10 +1076,10 @@
       <div class="ach-head reveal">
         <div class="eyebrow">Recognition &amp; Credentials</div>
         <h2 class="section-title">Achievements &amp; Certifications</h2>
-        <p class="section-sub">Two national competition wins and professional certifications that back up my work in data, finance, and technology.</p>
+        <p class="section-sub">Two first-place competition wins and professional certifications that back up my work in data, finance, and technology.</p>
       </div>
 
-      <div class="carousel reveal" data-carousel data-autoscroll style="margin:44px 0 64px">
+      <div class="carousel reveal" data-carousel style="margin:44px 0 64px">
         <button type="button" class="wc-nav prev" aria-label="Previous" disabled>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
         </button>
@@ -880,8 +1094,8 @@
             <div class="ach-org">UC Business &amp; Investment Society · with CMC Markets</div>
             <div class="ach-date">Jul – Aug 2025</div>
             <div class="ach-stats">
-              <div class="ach-stat"><span class="ach-num" data-count="680" data-prefix="$" data-suffix="K">$0K</span><span class="ach-lbl">portfolio peak</span></div>
-              <div class="ach-stat"><span class="ach-num" data-count="580" data-suffix="%">0%</span><span class="ach-lbl">return on $100K</span></div>
+              <div class="ach-stat"><span class="ach-num" data-count="680" data-prefix="$" data-suffix="K">$680K</span><span class="ach-lbl">portfolio peak</span></div>
+              <div class="ach-stat"><span class="ach-num" data-count="580" data-suffix="%">580%</span><span class="ach-lbl">return on $100K</span></div>
             </div>
             <p class="ach-desc">Grew a $100,000 simulated portfolio to $680,000 through market research, risk management, technical analysis, and diversification.</p>
           </div>
@@ -919,6 +1133,15 @@
             <img class="cert-logo" src="icons/_microsoft.svg" alt="Microsoft" style="height:19px;margin-top:5px" />
             <div class="cert-issuer">Issued Sep 2026</div>
             <a class="cert-verify" href="https://learn.microsoft.com/en-gb/users/felixpratamajayakwan-1763/credentials/2fc04a36ff2e98e7" target="_blank" rel="noopener">Verify<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          </div>
+          <span class="cert-badge">Certified</span>
+        </div>
+
+        <div class="cert-card reveal" style="--accent:#1d4ed8">
+          <div class="cert-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          <div class="cert-info">
+            <div class="cert-name">McKinsey Forward Program</div>
+            <div class="cert-issuer"><b>McKinsey &amp; Company</b> · Issued Jun 2026</div>
           </div>
           <span class="cert-badge">Certified</span>
         </div>
@@ -967,94 +1190,13 @@
   </section>
 
 
-  <!-- EXPERIENCE -->
-  <section class="pad" id="experience">
-    <div class="wrap">
-      <div class="reveal">
-        <div class="eyebrow">Experience</div>
-        <h2 class="section-title">My journey so far</h2>
-        <p class="hand-sub">Different roles. One purpose.</p>
-        <p class="section-sub">Each role has sharpened how I work with data, systems, and people — across New Zealand and Indonesia.</p>
-      </div>
-      <div class="timeline">
-
-        <div class="tl-item reveal" style="--accent:#0ea5e9">
-          <div class="tl-rail"><span class="tl-tape">2026<br/>Present</span><span class="tl-dot"></span></div>
-          <div class="tl-photo"><span class="ttape"></span><div class="pic"><img src="cde-dashboard-card.webp" alt="Operations dashboard built at Cassidy Davies Electrical" loading="lazy"/></div><span class="tcap">Cassidy Davies</span></div>
-          <div class="tl-card">
-            <h3>Business Systems Analyst Intern</h3>
-            <div class="tl-org">Cassidy Davies Electrical · Belfast, Christchurch</div>
-            <p>Built a live operations dashboard for job costs, margins and claims, and automated the reporting behind it, so a two-day export now takes under an hour.</p>
-            <div class="tl-tags"><span>Business Analysis</span><span>Automation</span><span>Dashboards</span></div>
-          </div>
-        </div>
-
-        <div class="tl-item reveal" style="--accent:#3b82f6">
-          <div class="tl-rail"><span class="tl-tape">2026<br/>Present</span><span class="tl-dot"></span></div>
-          <div class="tl-photo"><span class="ttape"></span><div class="pic"><img src="hero-bg.webp" alt="Tuakana student community" loading="lazy"/></div><span class="tcap">Tuakana</span></div>
-          <div class="tl-card">
-            <h3>Tuakana — Evaluation &amp; Student Insight</h3>
-            <div class="tl-org">University of Canterbury · Christchurch</div>
-            <p>Supporting international students through their academic and cultural transition to UC.</p>
-            <div class="tl-tags"><span>Mentoring</span><span>Leadership</span><span>Community Engagement</span></div>
-          </div>
-        </div>
-
-        <div class="tl-item reveal" style="--accent:#22c55e">
-          <div class="tl-rail"><span class="tl-tape">2025<br/>Present</span><span class="tl-dot"></span></div>
-          <div class="tl-photo"><span class="ttape"></span><div class="pic"><img src="chemist-warehouse.webp" alt="Felix with the Chemist Warehouse team" loading="lazy"/></div><span class="tcap">Chemist Warehouse</span></div>
-          <div class="tl-card">
-            <h3>Pharmacy Assistant</h3>
-            <div class="tl-org">Chemist Warehouse · Northwood, Christchurch</div>
-            <p>Stock receiving, inventory accuracy and POS data entry, resolving pricing and stock discrepancies.</p>
-            <div class="tl-tags"><span>Attention to Detail</span><span>Problem Solving</span><span>Teamwork</span></div>
-          </div>
-        </div>
-
-        <div class="tl-item reveal" style="--accent:#f59e0b">
-          <div class="tl-rail"><span class="tl-tape">2022<br/>2025</span><span class="tl-dot"></span></div>
-          <div class="tl-photo"><span class="ttape"></span><div class="pic"><img src="multisarana.webp" alt="CV. Multi Sarana Teknik website" loading="lazy"/></div><span class="tcap">Multi Sarana</span></div>
-          <div class="tl-card">
-            <h3>Assistant Manager</h3>
-            <div class="tl-org">CV. Multi Sarana · Bandung, Indonesia</div>
-            <p>Ran online marketplaces and overseas suppliers (China, Korea, Germany), keeping inventory and pricing aligned.</p>
-            <div class="tl-tags"><span>E-commerce</span><span>Supplier Management</span><span>Operations</span></div>
-          </div>
-        </div>
-
-        <div class="tl-item reveal" style="--accent:#14b8a6">
-          <div class="tl-rail"><span class="tl-tape">2020<br/>2022</span><span class="tl-dot"></span></div>
-          <div class="tl-photo"><span class="ttape"></span><div class="pic"><img src="allianz.webp" class="pos-top" alt="Felix during his role at Allianz Life Indonesia" loading="lazy"/></div><span class="tcap">Allianz Life</span></div>
-          <div class="tl-card">
-            <h3>Insurance Staff → Business Partner</h3>
-            <div class="tl-org">PT. Allianz Life Indonesia Tbk · Bandung</div>
-            <p>Managed client data and policies, then promoted to Business Partner leading two staff.</p>
-            <div class="tl-tags"><span>Client Data</span><span>Sales Analysis</span><span>Leadership</span></div>
-          </div>
-        </div>
-
-        <div class="tl-item reveal" style="--accent:#ef4444">
-          <div class="tl-rail"><span class="tl-tape">2017<br/>2020</span><span class="tl-dot"></span></div>
-          <div class="tl-photo"><span class="ttape"></span><div class="pic"><img src="chitose.webp" alt="Felix presenting at PT Chitose International" loading="lazy"/></div><span class="tcap">Chitose Intl</span></div>
-          <div class="tl-card">
-            <h3>Marketing Officer</h3>
-            <div class="tl-org">PT. Chitose International Tbk · Cimahi, Indonesia</div>
-            <p>Ran government procurement events and onboarded clients to e-catalogue systems, consistently hitting sales targets.</p>
-            <div class="tl-tags"><span>Event Management</span><span>Procurement</span><span>Sales</span></div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
   <!-- SKILLS -->
   <section class="pad" id="skills">
     <div class="wrap">
       <div class="reveal" style="text-align:center;">
         <div class="eyebrow" style="justify-content:center;">Toolbox</div>
         <h2 class="section-title">Skills &amp; Tools</h2>
-        <p class="section-sub" style="margin-inline:auto;">The technologies I use to analyze, build, and communicate.</p>
+        <p class="section-sub" style="margin-inline:auto;">The technologies I use to analyse, build, and communicate.</p>
       </div>
       <div class="skills-grid">
         <div class="skill reveal"><div class="si"><img src="icons/_microsoft-power-bi.svg" alt="Power BI" loading="lazy"/></div><div class="sn">Power BI</div><div class="sc">Analytics</div></div>
@@ -1062,7 +1204,7 @@
         <div class="skill reveal"><div class="si"><img src="icons/_python.svg" alt="Python" loading="lazy"/></div><div class="sn">Python</div><div class="sc">Analysis</div></div>
         <div class="skill reveal"><div class="si"><img src="icons/_microsoft-excel.svg" alt="Excel" loading="lazy"/></div><div class="sn">Excel</div><div class="sc">Modelling</div></div>
         <div class="skill reveal"><div class="si"><img src="icons/_servicenow.svg" alt="ServiceNow" loading="lazy"/></div><div class="sn">ServiceNow</div><div class="sc">Platform</div></div>
-        <div class="skill reveal"><div class="si"><img src="icons/_tableau.svg" alt="Tableau" loading="lazy"/></div><div class="sn">Tableau</div><div class="sc">Data Viz</div></div>
+        <div class="skill reveal"><div class="si"><img src="icons/_tableau-mark.svg" alt="Tableau" loading="lazy"/></div><div class="sn">Tableau</div><div class="sc">Data Viz</div></div>
       </div>
     </div>
   </section>
@@ -1075,7 +1217,7 @@
         <h2 class="section-title">Volunteer &amp; Community</h2>
         <p class="section-sub">Where I give back — leading teams, serving locally, and supporting major events.</p>
       </div>
-      <div class="carousel reveal" data-carousel data-autoscroll style="margin-top:46px">
+      <div class="carousel reveal" data-carousel style="margin-top:46px">
         <button type="button" class="wc-nav prev" aria-label="Previous" disabled>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
         </button>
@@ -1095,7 +1237,6 @@
             <div class="wc-cat">Leadership</div>
             <h3>Multimedia Team Leader</h3>
             <p>IFGF Christchurch · led the AV team, scheduled volunteers, and produced visuals for live services and events.</p>
-            <span class="work-go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
         <div class="work-card tilt reveal" style="--accent:#22c55e">
@@ -1104,7 +1245,6 @@
             <div class="wc-cat">Community</div>
             <h3>Student Volunteer Army</h3>
             <p>Branch Out · gardening and maintenance at Mairehau School, giving back to the local community.</p>
-            <span class="work-go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
         <div class="work-card tilt reveal" style="--accent:#f59e0b">
@@ -1113,7 +1253,6 @@
             <div class="wc-cat">Events</div>
             <h3>Super Round Rugby Event</h3>
             <p>Crusaders vs Waratahs · supported crowd safety, access control, and pack-down operations.</p>
-            <span class="work-go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
         </div>
@@ -1132,11 +1271,16 @@
         <div class="eyebrow" style="justify-content:center;">Get In Touch</div>
         <h2 id="proxTitle">Let's build something together</h2>
         <p>Open to internships, graduate roles, and collaborations in business information systems, data, and technology — in New Zealand and beyond.</p>
+        <button type="button" class="mail-btn" data-copy-email>
+          <span class="mail-addr">kwanfelixp@gmail.com</span>
+          <span class="mail-do" aria-live="polite">Copy email</span>
+        </button>
         <div class="contact-links">
-          <a href="mailto:kwanfelixp@gmail.com" class="contact-link"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 6.5l7.5 5 7.5-5M3 5h14a1 1 0 011 1v8a1 1 0 01-1 1H3a1 1 0 01-1-1V6a1 1 0 011-1z" stroke-linecap="round"/></svg> Email</a>
           <a href="https://www.linkedin.com/in/kwanfelix/" target="_blank" rel="noopener" class="contact-link"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M16.338 16.338H13.67V12.16c0-1.001-.018-2.288-1.394-2.288-1.393 0-1.608 1.089-1.608 2.214v4.252H8.001V7.5h2.561v1.174h.036c.357-.675 1.228-1.387 2.528-1.387 2.704 0 3.203 1.78 3.203 4.092v4.96zM4.671 6.326a1.525 1.525 0 11-.001-3.049 1.525 1.525 0 010 3.049zm1.337 10.012H3.333V7.5h2.675v8.838zM17.668 2H2.328C1.595 2 1 2.581 1 3.298v13.404C1 17.418 1.595 18 2.328 18h15.34C18.406 18 19 17.418 19 16.702V3.298C19 2.581 18.406 2 17.668 2z"/></svg> LinkedIn</a>
           <a href="https://github.com/felixkwan2901" target="_blank" rel="noopener" class="contact-link"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5a8.5 8.5 0 00-2.687 16.566c.425.078.58-.184.58-.41 0-.202-.007-.736-.011-1.446-2.364.514-2.863-1.14-2.863-1.14-.387-.983-.945-1.245-.945-1.245-.773-.528.058-.517.058-.517.854.06 1.304.877 1.304.877.76 1.302 1.992.926 2.477.708.077-.55.297-.926.54-1.139-1.888-.215-3.873-.944-3.873-4.2 0-.928.332-1.687.876-2.282-.088-.215-.38-1.08.083-2.25 0 0 .715-.229 2.342.872A8.16 8.16 0 0110 5.844c.724.003 1.453.098 2.134.287 1.626-1.101 2.34-.872 2.34-.872.464 1.17.172 2.035.084 2.25.546.595.875 1.354.875 2.282 0 3.264-1.988 3.983-3.882 4.193.305.263.577.781.577 1.574 0 1.137-.01 2.054-.01 2.333 0 .228.153.492.585.409A8.501 8.501 0 0010 1.5z"/></svg> GitHub</a>
         </div>
+        <details class="form-toggle">
+        <summary>Or send a message here</summary>
         <form class="contact-form" id="contactForm" novalidate>
           <div class="cf-row">
             <label class="cf-field">
@@ -1162,6 +1306,7 @@
             <p class="cf-status" id="cfStatus" role="status" aria-live="polite"></p>
           </div>
         </form>
+        </details>
       </div>
     </div>
   </section>
@@ -1191,10 +1336,14 @@
         <span class="pm-cat" id="pmCat"></span>
         <h3 id="pmTitle"></h3>
         <div class="pm-meta" id="pmMeta"></div>
+        <p class="pm-result" id="pmResult"></p>
+        <div class="pm-ba" id="pmBa"></div>
         <p id="pmDesc"></p>
+        <div class="pm-shots" id="pmShots"></div>
         <div id="pmHiWrap" hidden><div class="pm-h">Highlights</div><ul class="pm-hi" id="pmHi"></ul></div>
         <div id="pmTechWrap" hidden><div class="pm-h">Tech &amp; Tools</div><div class="pm-tech" id="pmTech"></div></div>
         <div class="pm-links" id="pmLinks"></div>
+        <button type="button" class="pm-next" id="pmNext"></button>
       </div>
     </div>
   </div>
@@ -1218,20 +1367,128 @@
   <script>
     /* =====================================================================
        FEATURED WORK — to add a project, copy a block below and edit it.
-       Fields: featured (red badge), accent (card colour), category, title,
-       image, alt, summary (card text), stats[], detail{ meta, body,
-       highlights[], tech[], links[{label,url}] }.
+       The first four are the big cards on the page; "View all" lists every one.
+       Fields: accent, category, title, result (one line: what changed), image,
+       alt, pos (optional crop), summary, detail{ meta, body, before + after
+       (optional pair), shots[{src,alt,cap}] (optional), highlights[],
+       tech[], links[{label,url}] }.
     ===================================================================== */
     const PROJECTS = [
       {
-        featured: true,
+        accent: '#0ea5e9',
+        category: 'Operations Dashboard',
+        title: 'Cassidy Davies Ops Dashboard',
+        result: 'Cut a two-day report to under an hour.',
+        image: 'cde-dashboard-card.webp',
+        pos: 'left center',
+        alt: 'Operations dashboard built for Cassidy Davies Electrical, with company figures hidden',
+        summary: 'A live web dashboard tracking job costs, margins and claim progress, replacing manual spreadsheet reporting across the business.',
+        detail: {
+          meta: 'Cassidy Davies Electrical · Internship · In daily use',
+          before: 'Job reports exported and rebuilt by hand. Two days.',
+          after: 'Job data loads by itself. Under an hour.',
+          body: 'Built during my Business Systems Analyst internship. The office used to export and rebuild job reports by hand every week. The dashboard pulls the job data automatically and shows every active job\u2019s cost, margin and claim status in one place.',
+          highlights: [
+            'Job directory with cost vs quote, GP per hour and margin trend for every active job.',
+            'Flags jobs that are over budget or losing margin, so managers see problems early.',
+            'Automated data pipeline cut a two-day reporting cycle to under an hour.',
+            'Installable as a phone app for managers on the go.'
+          ],
+          tech: ['React','Vite','Cloudflare Workers','Excel','PWA']
+        }
+      },
+      {
+        accent: '#06b6d4',
+        category: 'Data Visualisation',
+        title: 'Tableau Data Visualisation',
+        result: '25 years of NZ road-injury data in one live dashboard.',
+        image: 'tableau-road-safety.webp',
+        alt: 'Tableau map of serious road injury rates by New Zealand region',
+        summary: 'Interactive Tableau dashboards turning public data into clear, honest stories — from New Zealand’s serious road-injury rates per capita (2000–2024) to how our closest human connections moved into the digital world. Both are published on Tableau Public and embedded live on the site.',
+        detail: {
+          meta: 'Tableau Public · Data Visualisation · Data storytelling',
+          body: 'Self-directed Tableau projects that use data to tell a story. Each one starts from a single question, cleans and shapes the data, then walks the viewer to the answer. Both are published on Tableau Public and open from the links below.',
+          shots: [{src:'tableau-unspoken-shift.webp', alt:'Line chart of how couples met, 1993 to 2017, with meeting online rising sharply after 2011', cap:'The Unspoken Shift: how couples meet, 1993 to 2017'}],
+          highlights: [
+            'NZ Road Safety Analytics — normalised serious-injury counts by population to fairly compare per-capita trends across 2000–2024.',
+            'The Unspoken Shift — a data-storytelling piece on how our closest human connections moved into the digital world.',
+            'Each dashboard is framed around one clear question rather than a wall of metrics.',
+            'Both published to Tableau Public and embedded live inside the portfolio, fully interactive.'
+          ],
+          tech: ['Tableau','Tableau Public','Data Storytelling','Data Cleaning','Visual Design'],
+          links: [
+            {label:'NZ Road Safety dashboard', url:'apps/roadsafety/'},
+            {label:'The Unspoken Shift dashboard', url:'apps/digitalshift/'}
+          ]
+        }
+      },
+      {
+        accent: '#f59e0b',
+        category: 'Consulting · SaaS Pricing',
+        title: 'Fuel50 — AI-Era SaaS Pricing',
+        result: 'Led the team that recommended a new pricing model to the client.',
+        image: 'fuel50-cover.webp',
+        alt: 'Designing a Future-Ready Pricing Model for Fuel50 — UC Virtual Internship project report',
+        summary: 'Consultant and team lead helping Fuel50, a NZ HR-tech company, design a new SaaS pricing model for AI-powered features.',
+        detail: {
+          meta: 'UC Virtual Internship 2026 · Consultant & team lead',
+          body: 'Through the UC Virtual Internship I led a team consulting for Fuel50, a New Zealand HR-technology company, on how its SaaS pricing should change as AI features become a core part of the product.',
+          highlights: [
+            'Market research and competitor analysis of how HR-tech and SaaS companies price AI features.',
+            'Evaluated pricing models for AI use, from per-seat to usage-based and hybrid.',
+            'Recommended a future-ready pricing model to the Fuel50 team.'
+          ],
+          tech: ['SaaS Pricing','Market Research','Competitor Analysis','AI Business Models','Team Leadership']
+        }
+      },
+      {
+        accent: '#3b82f6',
+        category: 'Consulting · Market Entry',
+        title: 'Syft Technologies — China Market Entry',
+        result: 'Market-entry recommendations presented to the Syft team.',
+        image: 'syft-cover.webp',
+        alt: 'Syft Technologies market-entry project cover',
+        summary: 'Consultant to Syft Technologies, a Christchurch trace-gas analysis company, on how to enter the Chinese market.',
+        detail: {
+          meta: 'UC Global Impact Industry Project · Consultant',
+          body: 'Worked as a consultant with Syft Technologies, a Christchurch company that makes real-time trace-gas analysers used from aerospace research to global industry, to assess and plan its entry into the Chinese market.',
+          highlights: [
+            'Researched the Chinese market, competitors and customer segments for Syft\u2019s instruments.',
+            'Assessed entry options and the risks and requirements of each.',
+            'Presented market-entry recommendations to the Syft team.'
+          ],
+          tech: ['Market Research','Competitor Analysis','Market-Entry Strategy','Client Engagement']
+        }
+      },
+      {
+        accent: '#22c55e',
+        category: 'Field Service App',
+        title: 'CDE Field',
+        result: 'Site progress reaches the office without calls or paperwork.',
+        image: 'cde-field-cover.svg',
+        alt: 'CDE Field — on-site task progress app for electricians',
+        summary: 'A phone app for electricians on site: pick your name, see your jobs and log task progress that flows straight to the office dashboard.',
+        detail: {
+          meta: 'Cassidy Davies Electrical · Prototype · Installable PWA',
+          before: 'Phone calls and end-of-day paperwork.',
+          after: 'Progress shows on the office job page straight away.',
+          body: 'A companion to the operations dashboard. Electricians record progress against each install task from their phone, and the office sees it on the job page straight away, with no phone calls or end-of-day paperwork.',
+          highlights: [
+            'Two views: \u201cI\u2019m on site\u201d for the crew and \u201cI\u2019m managing\u201d for supervisors.',
+            'Progress percentages write through to the same data store the dashboard reads.',
+            'Works as an installable phone app, with no app store needed.'
+          ],
+          tech: ['React','Vite','PWA','Cloudflare KV']
+        }
+      },
+      {
         accent: '#d4a95a',
         category: 'Automation · Web · Game',
         title: 'diam.dan.percaya',
+        result: '365 posts archived, published automatically every day.',
         image: 'diam-dan-percaya-cover.webp',
         alt: 'A fan of quote cards from the diam.dan.percaya Instagram account',
         summary: 'A daily devotional Instagram account that posts itself. A Python pipeline designs every post and Reel, and GitHub Actions publishes them on schedule. Every post also lands in a 3D web archive, along with two small games built around Bible verses.',
-        stats: [ {n:365,label:'Posts archived'}, {n:13,label:'Reels'}, {n:2,label:'Games'} ],
         detail: {
           meta: 'Personal project · @diam.dan.percaya · Live',
           body: 'diam.dan.percaya (“be still and trust”) shares Bible verses and short reminders every day. I didn’t want to spend each night designing and uploading posts, so I automated the whole thing. I write a week of content as plain text. Python renders every image and Reel in a consistent style, and a GitHub Actions job publishes each post through the Instagram API at the right time. Around the account I built a web home for it: an archive of every post, and two games that turn scripture into something you can play.',
@@ -1253,120 +1510,13 @@
         }
       },
       {
-        featured: true,
-        accent: '#0ea5e9',
-        category: 'Operations Dashboard',
-        title: 'Cassidy Davies Ops Dashboard',
-        image: 'cde-dashboard-card.webp',
-        alt: 'Operations dashboard built for Cassidy Davies Electrical',
-        summary: 'A live web dashboard tracking job costs, margins and claim progress, replacing manual spreadsheet reporting across the business.',
-        stats: [ {n:30,label:'Jobs tracked'}, {n:26,label:'Margin target',suffix:'%'}, {n:0,label:'Manual exports'} ],
-        detail: {
-          meta: 'Cassidy Davies Electrical · Internship · In daily use',
-          body: 'Built during my Business Systems Analyst internship. The office used to export and rebuild job reports by hand every week. The dashboard pulls the job data automatically and shows every active job\u2019s cost, margin and claim status in one place.',
-          highlights: [
-            'Job directory with cost vs quote, GP per hour and margin trend for every active job.',
-            'Flags jobs that are over budget or losing margin, so managers see problems early.',
-            'Automated data pipeline cut a two-day reporting cycle to under an hour.',
-            'Installable as a phone app for managers on the go.'
-          ],
-          tech: ['React','Vite','Cloudflare Workers','Excel','PWA']
-        }
-      },
-      {
-        featured: true,
-        accent: '#22c55e',
-        category: 'Field Service App',
-        title: 'CDE Field',
-        image: 'cde-field-cover.svg',
-        alt: 'CDE Field — on-site task progress app for electricians',
-        summary: 'A phone app for electricians on site: pick your name, see your jobs and log task progress that flows straight to the office dashboard.',
-        stats: [ {n:2,label:'User roles'}, {n:1,label:'Shared backend'}, {n:0,label:'App store needed'} ],
-        detail: {
-          meta: 'Cassidy Davies Electrical · Prototype · Installable PWA',
-          body: 'A companion to the operations dashboard. Electricians record progress against each install task from their phone, and the office sees it on the job page straight away, with no phone calls or end-of-day paperwork.',
-          highlights: [
-            'Two views: \u201cI\u2019m on site\u201d for the crew and \u201cI\u2019m managing\u201d for supervisors.',
-            'Progress percentages write through to the same data store the dashboard reads.',
-            'Works as an installable phone app, with no app store needed.'
-          ],
-          tech: ['React','Vite','PWA','Cloudflare KV']
-        }
-      },
-      {
-        featured: true,
-        accent: '#3b82f6',
-        category: 'Consulting · Market Entry',
-        title: 'Syft Technologies — China Market Entry',
-        image: 'syft-cover.webp',
-        alt: 'Syft Technologies market-entry project cover',
-        summary: 'Consultant to Syft Technologies, a Christchurch trace-gas analysis company, on how to enter the Chinese market.',
-        stats: [],
-        detail: {
-          meta: 'UC Global Impact Industry Project · Consultant',
-          body: 'Worked as a consultant with Syft Technologies, a Christchurch company that makes real-time trace-gas analysers used from aerospace research to global industry, to assess and plan its entry into the Chinese market.',
-          highlights: [
-            'Researched the Chinese market, competitors and customer segments for Syft\u2019s instruments.',
-            'Assessed entry options and the risks and requirements of each.',
-            'Presented market-entry recommendations to the Syft team.'
-          ],
-          tech: ['Market Research','Competitor Analysis','Market-Entry Strategy','Client Engagement']
-        }
-      },
-      {
-        featured: true,
-        accent: '#f59e0b',
-        category: 'Consulting · SaaS Pricing',
-        title: 'Fuel50 — AI-Era SaaS Pricing',
-        image: 'fuel50-cover.webp',
-        alt: 'Designing a Future-Ready Pricing Model for Fuel50 — UC Virtual Internship project report',
-        summary: 'Consultant and team lead helping Fuel50, a NZ HR-tech company, design a new SaaS pricing model for AI-powered features.',
-        stats: [],
-        detail: {
-          meta: 'UC Virtual Internship 2026 · Consultant & team lead',
-          body: 'Through the UC Virtual Internship I led a team consulting for Fuel50, a New Zealand HR-technology company, on how its SaaS pricing should change as AI features become a core part of the product.',
-          highlights: [
-            'Market research and competitor analysis of how HR-tech and SaaS companies price AI features.',
-            'Evaluated pricing models for AI use, from per-seat to usage-based and hybrid.',
-            'Recommended a future-ready pricing model to the Fuel50 team.'
-          ],
-          tech: ['SaaS Pricing','Market Research','Competitor Analysis','AI Business Models','Team Leadership']
-        }
-      },
-      {
-        featured: true,
-        accent: '#06b6d4',
-        category: 'Data Visualisation',
-        title: 'Tableau Data Visualisation',
-        image: 'dataviz-cover.svg',
-        alt: 'Tableau data visualisation dashboards by Felix Kwan',
-        summary: 'Interactive Tableau dashboards turning public data into clear, honest stories — from New Zealand’s serious road-injury rates per capita (2000–2024) to how our closest human connections moved into the digital world. Both are published on Tableau Public and embedded live on the site.',
-        stats: [ {n:2,label:'Live dashboards'}, {n:25,label:'Years of data'}, {n:0,label:'Static images'} ],
-        detail: {
-          meta: 'Tableau Public · Data Visualisation · Data storytelling',
-          body: 'A collection of self-directed Tableau projects where I use data to tell a story, not just display numbers. Each dashboard starts from a single resonant question, cleans and shapes the underlying data, then guides the viewer through the answer with interactive, readable design. Both workbooks are published on Tableau Public and embedded live below so you can explore them in-page.',
-          highlights: [
-            'NZ Road Safety Analytics — normalised serious-injury counts by population to fairly compare per-capita trends across 2000–2024.',
-            'The Unspoken Shift — a data-storytelling piece on how our closest human connections moved into the digital world.',
-            'Each dashboard is framed around one clear question rather than a wall of metrics.',
-            'Both published to Tableau Public and embedded live inside the portfolio, fully interactive.'
-          ],
-          tech: ['Tableau','Tableau Public','Data Storytelling','Data Cleaning','Visual Design'],
-          links: [
-            {label:'NZ Road Safety dashboard', url:'apps/roadsafety/'},
-            {label:'The Unspoken Shift dashboard', url:'apps/digitalshift/'}
-          ]
-        }
-      },
-      {
-        featured: true,
         accent: '#3b82f6',
         category: 'Leadership',
         title: 'UC Global Leadership',
+        result: 'Recommendations presented to industry partners and mentors.',
         image: 'impact.webp',
         alt: 'UC Global Leadership Programme',
         summary: 'Market research, competitor analysis & market-entry strategy for NZ companies through the UC Global Leadership programme.',
-        stats: [ {n:6,label:'Members'}, {n:4,label:'Months'}, {n:1,label:'Project'} ],
         detail: {
           meta: 'Apr – Oct 2026 · Market Research & Strategy',
           body: 'Selected for the University of Canterbury Global Leadership Programme — a selective, industry-linked project working with real New Zealand companies. I led research into target markets, mapped the competitive landscape, and helped shape a practical market-entry strategy that the team presented to stakeholders.',
@@ -1379,14 +1529,13 @@
         }
       },
       {
-        featured: false,
         accent: '#14b8a6',
         category: 'Technology',
         title: 'Appathon Project — Deloitte',
+        result: 'From problem to working prototype in 24 hours.',
         image: 'deloitte.webp',
         alt: 'Appathon project with Deloitte',
         summary: 'Rapid app prototyping in a team build with Deloitte — ideating, designing, and presenting a working solution under time pressure.',
-        stats: [ {n:3,label:'Members'}, {n:24,label:'Build',suffix:'h'}, {n:1,label:'Prototype'} ],
         detail: {
           meta: 'Deloitte · Team of 3 · 24-hour build',
           body: 'A fast-paced hackathon-style build run with Deloitte. In a small team we went from problem statement to a working prototype in 24 hours — scoping the idea, designing the experience, splitting the build, and pitching the final solution to judges.',
@@ -1406,26 +1555,18 @@
     function renderWork() {
       const grid = document.getElementById('workGrid');
       if (!grid) return;
-      grid.innerHTML = PROJECTS.map((p, i) => {
-        const stats = (p.stats||[]).map(s => `<div class="wstat"><span class="wnum" data-count="${s.n}"${s.suffix?` data-suffix="${esc(s.suffix)}"`:''}>0</span><span class="wlbl">${esc(s.label)}</span></div>`).join('');
-        return `<div class="work-card tilt clickable reveal" style="--accent:${esc(p.accent)}" data-idx="${i}" tabindex="0" role="button" aria-label="View ${esc(p.title)} details">
-          ${p.featured?'<div class="work-feat">FEATURED</div>':''}
-          <div class="work-img"><img src="${esc(p.image)}" alt="${esc(p.alt||p.title)}" loading="lazy"/></div>
-          <div class="work-body">
-            <div class="wc-cat">${esc(p.category)}</div>
-            <h3>${esc(p.title)}</h3>
-            <p>${esc(p.summary)}</p>
-            <div class="work-stats">${stats}</div>
-            <span class="work-go" aria-hidden="true">${ARROW}</span>
+      document.getElementById('allProjLabel').textContent = `View all ${PROJECTS.length} projects`;
+      grid.innerHTML = PROJECTS.slice(0, 4).map((p, i) => `
+        <article class="wk reveal">
+          <div class="wk-img"><img src="${esc(p.image)}" alt="${esc(p.alt||p.title)}"${p.pos?` style="object-position:${esc(p.pos)}"`:''} loading="lazy"/></div>
+          <div class="wk-body">
+            <div class="wk-cat">${esc(p.category)}</div>
+            <h3><button type="button" class="wk-open" data-idx="${i}" aria-haspopup="dialog">${esc(p.title)}</button></h3>
+            <p class="wk-result">${esc(p.result)}</p>
+            <span class="wk-more" aria-hidden="true">See how ${ARROW}</span>
           </div>
-        </div>`;
-      }).join('');
-      grid.querySelectorAll('.work-card').forEach(card => {
-        const open = () => openProject(PROJECTS[+card.dataset.idx]);
-        card.addEventListener('click', open);
-        card.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' ') { e.preventDefault(); open(); } });
-      });
-      initCarousels();
+        </article>`).join('');
+      grid.querySelectorAll('.wk-open').forEach(b => b.addEventListener('click', () => openProject(PROJECTS[+b.dataset.idx])));
     }
 
     function initCarousels() {
@@ -1460,22 +1601,6 @@
         track.addEventListener('scroll', update, { passive: true });
         window.addEventListener('resize', update);
         update();
-        // gentle auto-scroll that pauses on hover / touch / focus
-        if (root.hasAttribute('data-autoscroll') && !reduce && cards.length > 1) {
-          let timer = null;
-          const tick = () => {
-            const max = track.scrollWidth - track.clientWidth - 2;
-            if (track.scrollLeft >= max) track.scrollTo({ left: 0, behavior: 'smooth' });
-            else track.scrollBy({ left: step(), behavior: 'smooth' });
-          };
-          const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
-          const start = () => { stop(); timer = setInterval(tick, 4800); };
-          root.addEventListener('mouseenter', stop);
-          root.addEventListener('mouseleave', start);
-          root.addEventListener('focusin', stop);
-          track.addEventListener('touchstart', stop, { passive: true });
-          start();
-        }
       });
     }
     // init static carousels (volunteer, achievements) once DOM is ready
@@ -1535,12 +1660,21 @@
       pm.title.textContent = p.title;
       pm.meta.textContent = d.meta || ''; pm.meta.hidden = !d.meta;
       pm.desc.textContent = d.body || p.summary;
+      document.getElementById('pmResult').textContent = p.result;
+      document.getElementById('pmBa').innerHTML = d.before ? `<div><span>Before</span>${esc(d.before)}</div><div><span>After</span>${esc(d.after)}</div>` : '';
+      document.getElementById('pmShots').innerHTML = (d.shots || []).map(x => `<figure><img src="${esc(x.src)}" alt="${esc(x.alt)}" loading="lazy"/><figcaption>${esc(x.cap)}</figcaption></figure>`).join('');
+      const nextP = PROJECTS[(PROJECTS.indexOf(p) + 1) % PROJECTS.length];
+      const nextBtn = document.getElementById('pmNext');
+      nextBtn.innerHTML = `<span>Next project</span>${esc(nextP.title)} ${ARROW}`;
+      nextBtn.onclick = () => openProject(nextP);
+      pm.dialog.scrollTop = 0;
       if (d.highlights && d.highlights.length) { pm.hi.innerHTML = d.highlights.map(h=>`<li>${esc(h)}</li>`).join(''); pm.hiWrap.hidden = false; } else pm.hiWrap.hidden = true;
       if (d.tech && d.tech.length) { pm.tech.innerHTML = d.tech.map(t=>`<span>${esc(t)}</span>`).join(''); pm.techWrap.hidden = false; } else pm.techWrap.hidden = true;
       pm.links.innerHTML = (d.links && d.links.length) ? d.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ${ARROW}</a>`).join('') : '';
-      pmLastFocus = document.activeElement;
+      if (!pm.overlay.classList.contains('open')) pmLastFocus = document.activeElement;
       pm.overlay.hidden = false;
-      requestAnimationFrame(()=> pm.overlay.classList.add('open'));
+      void pm.overlay.offsetWidth; // start the fade-in now, so the close button can take focus
+      pm.overlay.classList.add('open');
       document.body.style.overflow = 'hidden';
       document.getElementById('pmClose').focus();
     }
@@ -1566,6 +1700,7 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && pm.overlay.classList.contains('open')) closeProject(); });
 
     renderWork();
+    document.getElementById('workPin').addEventListener('click', () => openProject(PROJECTS.find(p => p.image === 'tableau-road-safety.webp')));
 
     // ----- all-projects list modal -----
     (function(){
@@ -1589,7 +1724,8 @@
       function openList() {
         lastFocus = document.activeElement;
         ov.hidden = false;
-        requestAnimationFrame(() => ov.classList.add('open'));
+        void ov.offsetWidth;
+        ov.classList.add('open');
         document.body.style.overflow = 'hidden';
         document.getElementById('apClose').focus();
       }
@@ -1666,6 +1802,7 @@
       const target = parseInt(el.dataset.count, 10) || 0;
       const suffix = el.dataset.suffix || '';
       const prefix = el.dataset.prefix || '';
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = prefix + target + suffix; return; }
       const dur = 1100, t0 = performance.now();
       function step(now) {
         const p = Math.min((now - t0) / dur, 1);
@@ -1751,7 +1888,7 @@
     const toTop = document.getElementById('toTop');
     function onSpy(){
       const y = window.scrollY + 140;
-      let current = spySections[0];
+      let current = null;
       for (const s of spySections){ if (s.el.offsetTop <= y) current = s; }
       // near bottom of page → force last section active
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = spySections[spySections.length - 1];
@@ -1761,6 +1898,18 @@
     }
     window.addEventListener('scroll', onSpy, { passive: true }); onSpy();
     toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // one tap copies the email address; opens the mail app if copying is blocked
+    document.querySelectorAll('[data-copy-email]').forEach(btn => {
+      const label = btn.querySelector('[aria-live]'), idle = label.textContent;
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText('kwanfelixp@gmail.com');
+          label.textContent = 'Email copied';
+          setTimeout(() => { label.textContent = idle; }, 2200);
+        } catch (e) { location.href = 'mailto:kwanfelixp@gmail.com'; }
+      });
+    });
 
     // contact form → FormSubmit.co (no backend, no API key)
     (function(){
@@ -1868,27 +2017,6 @@
       a.textContent = '';
       a.appendChild(wrap);
     });
-
-    // Scramble In (fancycomponents.dev): eyebrows decode from random glyphs when they scroll in
-    (function(){
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+=<>';
-      const scramble = (el) => {
-        const final = el.textContent;
-        el.setAttribute('aria-label', final);
-        let frame = 0;
-        const total = final.length * 2 + 6;
-        const t = setInterval(() => {
-          const revealed = Math.max(0, Math.floor((frame - 6) / 2));
-          el.textContent = [...final].map((ch, i) => i < revealed || ch === ' ' ? ch : glyphs[(Math.random() * glyphs.length) | 0]).join('');
-          if (++frame > total) { clearInterval(t); el.textContent = final; }
-        }, 34);
-      };
-      const ob = new IntersectionObserver((entries) => {
-        entries.forEach(e => { if (e.isIntersecting) { ob.unobserve(e.target); scramble(e.target); } });
-      }, { threshold: 0.6 });
-      document.querySelectorAll('.eyebrow').forEach(el => ob.observe(el));
-    })();
 
     // Simple Marquee (fancycomponents.dev): infinite rows that speed up and flip direction with scroll velocity
     (function(){
