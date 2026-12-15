@@ -1,0 +1,87 @@
+<!doctype html>
+<!--
+  Design based on "portfolio-template" by BrewedOps.
+  Required Notice: Copyright (c) 2026 BrewedOps (https://github.com/brewed-ops/portfolio-template)
+  Licence: PolyForm Noncommercial 1.0.0, see /template-licence.txt
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <title>Page not found | Felix Kwan</title>
+    <meta name="description" content="Felix Kwan is a business and data analyst in Christchurch, New Zealand. He builds dashboards and automation that turn business data into live numbers." />
+    <meta name="author" content="Felix Pratamajaya Kwan" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#F4F4ED" />
+    <link rel="canonical" href="https://www.kwanfelix.me/" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="preload" as="image" href="/felix-head.webp" fetchpriority="high" media="(min-width: 1100px)" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Felix Kwan" />
+    <meta property="og:locale" content="en_NZ" />
+    <meta property="og:url" content="https://www.kwanfelix.me/" />
+    <meta property="og:title" content="Felix Kwan, Business &amp; Data Analyst" />
+    <meta property="og:description" content="I turn business data into live dashboards." />
+    <meta property="og:image" content="https://www.kwanfelix.me/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Felix Kwan, Business and Data Analyst. I turn business data into live dashboards." />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Felix Pratamajaya Kwan",
+        "alternateName": "Felix Kwan",
+        "url": "https://www.kwanfelix.me",
+        "image": "https://www.kwanfelix.me/felix.webp",
+        "jobTitle": "Business & Data Analyst",
+        "email": "mailto:kwanfelixp@gmail.com",
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "University of Canterbury" },
+          { "@type": "CollegeOrUniversity", "name": "BINUS University" },
+          { "@type": "CollegeOrUniversity", "name": "Universitas Katolik Parahyangan" }
+        ],
+        "address": { "@type": "PostalAddress", "addressLocality": "Christchurch", "addressCountry": "New Zealand" },
+        "knowsAbout": ["Business Information Systems", "Power BI", "Tableau", "SQL", "Python", "ServiceNow", "Data Analytics"],
+        "sameAs": ["https://www.linkedin.com/in/kwanfelix/", "https://github.com/felixkwan2901"]
+      }
+    </script>
+
+    <script>
+      (function () {
+        // Links from the old one-page site (kwanfelix.me/#work) go to the right page.
+        var old = {
+          '#work': '/projects/', '#portfolio': '/projects/', '#projects': '/projects/',
+          '#experience': '/experience/', '#resume': '/experience/', '#education': '/experience/#study',
+          '#achievements': '/awards/', '#awards': '/awards/', '#certificates': '/awards/#certificates', '#volunteer': '/awards/#volunteer',
+          '#about': '/about/', '#contact': '/contact/', '#home': '/'
+        };
+        if (location.pathname === '/' && old[location.hash]) history.replaceState(null, '', old[location.hash]);
+        // Theme before first paint: light unless the visitor chose dark.
+        var dark = false;
+        try { dark = localStorage.getItem('theme') === 'dark'; } catch (e) {}
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        if (dark) document.querySelector('meta[name="theme-color"]').setAttribute('content', '#070B14');
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-DsM21FaH.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DOuxsB-h.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <main style="max-width: 44rem; margin: 4rem auto; padding: 0 1.5rem; font: 17px/1.6 system-ui, sans-serif">
+        <h1>Felix Kwan, Business &amp; Data Analyst</h1>
+        <p>I turn business data into live dashboards. Christchurch, New Zealand.</p>
+        <p>This website needs JavaScript. You can also read my <a href="/cv.pdf">CV (PDF)</a>, see my <a href="https://www.linkedin.com/in/kwanfelix/">LinkedIn</a> or email <a href="mailto:kwanfelixp@gmail.com">kwanfelixp@gmail.com</a>.</p>
+      </main>
+    </noscript>
+  </body>
+</html>

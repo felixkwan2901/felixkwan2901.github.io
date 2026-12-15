@@ -1,0 +1,246 @@
+/* ============================================
+   FELIX - what this site adds to the template
+   The 3D loops, the two-line Home head, the project window, and the
+   Experience, Awards and certificate layouts. Same tokens as everything else.
+   ============================================ */
+
+/* ---------- 3D loops ---------- */
+.loop3d { position: relative; flex: none; }
+.loop3d video, .loop3d img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+
+/* ---------- Home ---------- */
+.home__title, .boot__title { font-size: clamp(30px, 3.3vw, 64px); }
+.home__ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(12px, 1.8vh, 22px); }
+.home__cta--quiet { background: var(--paper); color: var(--navy); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.home__cta--quiet:hover { box-shadow: inset 0 0 0 1px var(--orange); }
+.home__cta:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.home__words { min-width: 0; }
+@media (min-width: 1100px) {
+  /* A definite height, or the drifting tracks would stretch it. Short screens scroll a little. */
+  .home { height: max(100%, 760px); padding-top: clamp(20px, 3.6vh, 52px); gap: clamp(12px, 1.9vh, 26px); }
+  .home__head--3d { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(16px, 2vw, 40px); }
+  .home__lede { max-width: 54ch; margin-top: clamp(8px, 1.4vh, 18px); }
+  /* The frame has air around the objects; the negative margin gives it back. */
+  .home__3d { width: min(clamp(250px, 58vw - 380px, 660px), calc((52vh - 190px) * 1.7778)); margin: -14px 0 -18px; }
+}
+/* The About photos are photographs, not cut-outs. */
+.bento__photo img { object-position: 50% 12%; }
+
+/* ---------- Projects: cards ---------- */
+.bento__card--btn { color: var(--navy); }
+.bento__head .bento__kicker { margin-bottom: -2px; }
+.bento__single { display: flex; }
+.bento__single .bento__shot { flex: 1 1 auto; min-height: 0; min-width: 0; }
+.bento__single .bento__shot img { height: 100%; aspect-ratio: auto; }
+.bento__shot--photo { padding: 4px; }
+.bento__shot--photo::before { display: none; }
+.bento__shot--photo img { border-radius: 9px; }
+/* Two rows of real posts, drifting against each other. */
+.posts { display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 8px; overflow: hidden; border-radius: 14px; -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent); }
+.posts__row { display: flex; width: max-content; min-height: 0; animation: bento-drift-left 46s linear infinite; }
+.posts__row[data-dir='right'] { animation-direction: reverse; }
+.posts__row img { height: 100%; width: auto; aspect-ratio: 4 / 5; object-fit: cover; margin-right: 8px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--line); }
+/* Home's project pictures keep moving too. */
+.bento__card--projects .bento__reel-track { animation-play-state: running; animation-duration: 44s; }
+/* Three cards share one cell: the full name matters more than a second line. */
+.bento__card--build .bento__build-title { white-space: normal; text-wrap: balance; }
+.bento__card--build .bento__kicker { white-space: normal; }
+@media (min-width: 1100px) and (max-width: 1599px) {
+  .bento__card--build .bento__build-desc { display: none; }
+}
+@media (min-width: 1100px) {
+  .bento--projects .bento__card--wide { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+  .bento--projects .bento__card--wide .bento__media { height: 100%; }
+}
+
+/* ---------- Projects: the window ---------- */
+.pdetail { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: clamp(20px, 2.6vw, 48px); padding: clamp(18px, 2.4vw, 40px); align-items: start; color: var(--navy); }
+.pdetail__media { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.pdetail__img { display: block; width: 100%; height: auto; border-radius: 16px; background: var(--white); box-shadow: inset 0 0 0 1px var(--line), 0 24px 50px -36px rgba(6, 12, 26, 0.5); }
+.pdetail__shot { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.pdetail__shot figcaption, .pdetail__small { font-size: 13px; color: var(--muted); margin: 0; }
+.pdetail__body { display: flex; flex-direction: column; min-width: 0; }
+.pdetail__title { margin: 6px 0 0; font-size: clamp(24px, 2.2vw, 38px); font-weight: 700; letter-spacing: -0.026em; line-height: 1.1; text-wrap: balance; }
+.pdetail__meta { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
+.pdetail__result { margin: 18px 0 0; padding-left: 14px; border-left: 3px solid var(--orange); font-size: clamp(16px, 1.15vw, 19px); font-weight: 600; line-height: 1.4; }
+.pdetail__text { margin: 16px 0 0; font-size: 15.5px; line-height: 1.65; }
+.pdetail__ba { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 18px 0 0; }
+.pdetail__ba > div { padding: 12px 14px; border-radius: 14px; background: var(--tint); }
+.pdetail__ba > .is-after { background: rgba(255, 122, 26, 0.12); box-shadow: inset 0 0 0 1px rgba(255, 122, 26, 0.28); }
+.pdetail__ba dt { font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange-ink); }
+.pdetail__ba dd { margin: 4px 0 0; font-size: 14px; font-weight: 500; line-height: 1.45; }
+.pdetail__h3 { margin: 24px 0 0; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+.pdetail__points { display: flex; flex-direction: column; gap: 9px; margin: 12px 0 0; padding: 0; list-style: none; }
+.pdetail__points li { display: flex; gap: 10px; font-size: 14.5px; line-height: 1.5; }
+.pdetail__points svg { flex: none; margin-top: 2px; color: var(--orange); }
+.pdetail__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
+.pdetail__tags li { padding: 5px 11px; border-radius: var(--radius-pill); background: var(--tint); font-size: 12.5px; font-weight: 600; }
+.pdetail__links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.pdetail__next { border: 0; font-family: inherit; cursor: pointer; }
+.pdetail__next:focus-visible, .ppanel__scroll:focus-visible { outline: 2px solid var(--orange); outline-offset: -2px; }
+@media (max-width: 1099px) {
+  .pdetail { grid-template-columns: minmax(0, 1fr); }
+  .pdetail__next { height: 34px; }
+}
+@media (max-width: 639px) {
+  .pmodal { padding: 62px 8px 8px; }
+  .ppanel__url { display: none; }
+  .pdetail__next { margin-left: auto; }
+  .pdetail__ba { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Experience ---------- */
+@media (min-width: 1100px) { .sgrid .pgrid__title { font-size: clamp(30px, 3.1vw, 60px); } .sgrid .pgrid__lede { font-size: clamp(14px, 1vw, 19px); } .sgrid { padding-top: clamp(28px, 5vh, 64px); } }
+.sgrid__jobs .bento__head, .sgrid__study .bento__head { gap: 4px; }
+.sgrid__service-top { margin-bottom: 8px; align-items: center; }
+.sgrid__service-top .sgrid__chip { margin-top: 0; align-self: center; text-transform: none; letter-spacing: 0.01em; font-size: 12px; }
+.sgrid__role { margin: 0; font-size: clamp(16px, 1.15vw, 19px); font-weight: 600; letter-spacing: -0.012em; line-height: 1.2; color: var(--navy); text-wrap: balance; }
+.sgrid__company { margin: 0; font-size: 14px; font-weight: 600; color: var(--orange-ink); }
+.sgrid__service .bento__desc { min-height: 0; font-size: 13px; }
+.sgrid__bullet { font-size: 13.5px; line-height: 1.45; }
+.sgrid__bullets { gap: 7px; margin-top: 12px; }
+.sgrid__study-note { margin: 10px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--navy); }
+.sgrid__stage-body { font-size: 13.5px; }
+.sgrid__stage-chip { font-size: 12px; }
+.sgrid__method-sub { font-size: 14px; }
+.sgrid__more { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.sgrid__offers-head { justify-content: flex-start; text-align: left; }
+.sgrid__offers-title { font-size: clamp(19px, 1.5vw, 26px); }
+.sgrid__offers { gap: 14px; }
+/* These cards are for reading, not links: no lift. */
+.sgrid__service.bento__card:hover { transform: none; border-color: var(--line-strong); }
+.sgrid__service.bento__card:hover .bento__icon { transform: none; }
+@media (min-width: 1100px) {
+  .sgrid__jobs, .sgrid__study { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ---------- Awards ---------- */
+.tgrid { height: auto; }
+.tgrid__head { flex-direction: row; align-items: center; justify-content: space-between; gap: 20px; }
+.tgrid__head-text { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.tgrid__3d { width: clamp(110px, 13vw, 200px); margin: -22px 0 -26px; }
+.pgrid__lede a { color: var(--navy); font-weight: 600; box-shadow: inset 0 -1px 0 var(--orange); }
+.pgrid__lede a:hover { color: var(--orange-ink); }
+.tgrid__reel { margin: 0; }
+.tgrid__clients { grid-auto-rows: minmax(0, 1fr); }
+.tgrid__client-name, .tgrid__client-daily, .tgrid__client-host { margin: 0; }
+.tgrid__client-daily { color: var(--navy); }
+.tgrid__client-host { font-size: 13px; color: var(--muted); }
+.tgrid__client-role { text-transform: none; letter-spacing: 0.01em; font-size: 12.5px; }
+.tgrid__cover-kicker { color: #fff; }
+.tgrid__cover-sub { text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 500; color: rgba(255, 255, 255, 0.85); }
+.tgrid__cover-img { object-position: 50% 60%; transform: none; }
+.medal--1 { color: #C98A00; background: #FFF3D1; box-shadow: inset 0 0 0 1px rgba(201, 138, 0, 0.35); }
+.medal--2 { color: #5E6C86; background: #EEF1F7; box-shadow: inset 0 0 0 1px rgba(94, 108, 134, 0.35); }
+@media (min-width: 1100px) {
+  .tgrid { grid-template-rows: none; grid-auto-rows: auto; }
+  .tgrid__glass { height: clamp(430px, 54vh, 600px); grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+}
+#certificates, #volunteer, #study { scroll-margin-top: 24px; }
+
+.certs, .vols { display: grid; gap: clamp(10px, 1vw, 16px); margin: 0; padding: 0; list-style: none; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); }
+.cert { display: flex; align-items: center; gap: 14px; min-width: 0; padding: 16px; border-radius: 18px; border: 1px solid var(--line-strong); background: var(--paper); }
+.cert__mark { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 14px; background: #fff; color: #D9590A; box-shadow: inset 0 0 0 1px rgba(11, 30, 63, 0.14); }
+.cert__mark img { width: 34px; height: 26px; object-fit: contain; }
+.cert__text { flex: 1 1 auto; min-width: 0; }
+.cert__name { margin: 0; font-size: 15.5px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; color: var(--navy); }
+.cert__by { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
+.cert__link { display: inline-flex; align-items: center; gap: 4px; flex: none; align-self: center; min-height: 32px; padding: 0 12px; border-radius: var(--radius-pill); font-size: 12.5px; font-weight: 600; color: var(--navy); box-shadow: inset 0 0 0 1px var(--line-strong); transition: box-shadow var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+.cert__link:hover { color: var(--orange-ink); box-shadow: inset 0 0 0 1px var(--orange); }
+.cert__link:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+
+.vols { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.vol { display: flex; flex-direction: column; min-width: 0; border-radius: 20px; overflow: hidden; border: 1px solid var(--line-strong); background: var(--paper); }
+.vol__media { aspect-ratio: 4 / 3; background: var(--tint-strong); overflow: hidden; }
+.vol__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.vol__text { display: flex; flex-direction: column; gap: 4px; padding: 16px; flex: 1; }
+.vol__text .bento__kicker { font-size: 11px; white-space: normal; letter-spacing: 0.06em; }
+.vol__role { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -0.012em; line-height: 1.25; color: var(--navy); }
+.vol__org { margin: 0; font-size: 13.5px; font-weight: 600; color: var(--orange-ink); }
+.vol__desc { margin: 4px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--navy); }
+.vol .cert__link { align-self: flex-start; margin-top: 10px; }
+
+/* ---------- About ---------- */
+.agrid__cell-meta { text-transform: none; letter-spacing: 0.005em; font-size: 12px; }
+a.agrid__cell:hover .agrid__cell-title { color: var(--orange-ink); }
+a.agrid__cell:focus-visible { outline: 2px solid var(--orange); outline-offset: -2px; border-radius: 12px; }
+
+/* ---------- Readable small type on a computer ---------- */
+.bento__kicker { font-size: 10.5px; letter-spacing: 0.06em; }
+.bento__build-desc { font-size: 12px; }
+.bento__build-title { font-size: clamp(13px, 0.95vw, 15px); }
+.bento__desc { font-size: clamp(12.5px, 0.85vw, 14px); }
+
+/* ---------- Phone ---------- */
+@media (max-width: 1099px) {
+  /* The longer line, "into live dashboards.", is about 9.1em wide. */
+  .home__title, .boot__title { font-size: min(52px, calc((100vw - 2 * var(--panel-x)) / 9.5)); }
+  .home__head--3d { display: flex; flex-direction: column; }
+  .home__3d { width: min(100%, 560px); align-self: center; margin: -4px 0 -6px; }
+  .sgrid__jobs, .sgrid__study { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tgrid__3d { width: 104px; margin: -10px -8px -14px 0; }
+  .tgrid__head { padding-right: 46px; }
+  .tgrid__clients { grid-auto-rows: auto; }
+  .agrid__portrait { height: 320px; }
+  .agrid__portrait img { -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+  .bento--projects .bento__card[data-id='tableau'] { grid-column: span 2; }
+  .bento--projects .bento__card[data-id='tableau'] .bento__single { height: 170px; max-height: none; }
+  .bento__head .bento__kicker { white-space: normal; padding-right: 18px; }
+  .bento--projects .bento__single { height: 118px; }
+}
+@media (max-width: 639px) {
+  .sgrid__jobs, .sgrid__study { grid-template-columns: minmax(0, 1fr); }
+  .tgrid__3d { display: none; }
+  .tgrid__client { flex-direction: row; }
+  .certs { grid-template-columns: minmax(0, 1fr); }
+  .tgrid__stage { height: auto; aspect-ratio: 4 / 3; }
+  .hstats__label { line-height: 1.25; }
+}
+@media (hover: none) {
+  .cert__link { min-height: 40px; }
+}
+
+/* ---------- Profile picture: a clean cut-out, no frame ----------
+   The fade at the chest is in the picture itself. No mask here: a mask cuts
+   the shadow off in a straight line and draws a faint box around the head. */
+.rail__avatar { width: clamp(132px, 23.5vh, 224px); }
+@media (max-height: 760px) { .rail__avatar { width: 138px; } }
+.rail__avatar::before { inset: 26% 10% 6%; opacity: 0.8; }
+.rail__avatar img { -webkit-mask-image: none; mask-image: none; filter: none; }
+.hprofile__avatar { width: 76px; height: 76px; border: 0; border-radius: 0; background: none; box-shadow: none; object-fit: contain; }
+
+/* Small laptops: keep the cards at a readable height and let the page scroll a little. */
+@media (min-width: 1100px) {
+  .pgrid:not(.tgrid, .sgrid) { height: max(100%, 790px); }
+}
+@media (min-width: 1100px) and (max-width: 1320px) {
+  .home { height: max(100%, 850px); }
+  .bento__card--build { padding: 10px 12px; gap: 10px; }
+  .bento__card--build .bento__build-arrow { display: none; }
+  .bento__card--build { grid-template-columns: auto minmax(0, 1fr); }
+  .bento__card--build .bento__kicker { font-size: 9.5px; letter-spacing: 0.08em; }
+  .bento__build-text { padding-right: 0; max-width: none; }
+  .bento__card--build .bento__build-plate { width: 32px; height: 32px; }
+  .bento__card--build .bento__build-title { font-size: 13px; line-height: 1.25; }
+}
+.bento__badge-tag { white-space: nowrap; max-width: none; }
+@media (min-width: 1100px) and (max-width: 1320px) { .bento__badge-tag { font-size: 10px; padding-inline: 8px; gap: 4px; letter-spacing: 0; } }
+
+/* ---------- The opening ---------- */
+.boot__break { flex-basis: 100%; height: 0; }
+.home__3d, .home__ctas { transition: opacity 600ms var(--ease-out, ease-out), transform 800ms var(--ease-out, ease-out); }
+html.is-intro .home__3d { opacity: 0; transform: translateY(18px) scale(0.96); }
+html.is-intro .home__ctas { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  html.is-intro .home__3d, html.is-intro .home__ctas { opacity: 1; transform: none; }
+}
+
+/* Seven certificates: full rows of 3, 2 and 2, so none is left alone. */
+@media (min-width: 1100px) {
+  .certs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .certs > li { grid-column: span 2; }
+  .certs > li:nth-child(n + 4) { grid-column: span 3; }
+}
+
+/* Home text: even lines, so no short last line. */
+.home__lede { text-wrap: balance; }

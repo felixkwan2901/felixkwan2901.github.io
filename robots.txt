@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /site-src/
 
 Sitemap: https://www.kwanfelix.me/sitemap.xml
