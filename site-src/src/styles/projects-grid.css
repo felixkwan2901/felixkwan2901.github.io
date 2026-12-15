@@ -371,11 +371,6 @@
   border-bottom: 1px solid var(--line);
   background: var(--paper);
 }
-.ppanel__dots { display: inline-flex; gap: 6px; }
-.ppanel__dots i { width: 10px; height: 10px; border-radius: 50%; }
-.ppanel__dots i:nth-child(1) { background: #ff5f57; }
-.ppanel__dots i:nth-child(2) { background: #febc2e; }
-.ppanel__dots i:nth-child(3) { background: #28c840; }
 .ppanel__url {
   flex: 1 1 auto;
   min-width: 0;

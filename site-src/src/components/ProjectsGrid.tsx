@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { ArrowUpRight, X, CursorClick, CurrencyDollar, GlobeHemisphereEast, UsersThree } from '@/components/slab'
 import { PROJECTS, type Project } from '@/data/content'
 import { useIsPhone } from '@/hooks/useMediaQuery'
@@ -111,31 +112,36 @@ function ProjectModal({ title, onClose, children }: { title: string; onClose: ()
 }
 
 /* ---------- The page ---------- */
-const fromHash = () => PROJECTS.find((p) => `#${p.id}` === window.location.hash) ?? null
-const setHash = (id: string | null) =>
-  window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search + (id ? `#${id}` : ''))
-
 export default function ProjectsGrid() {
-  const [open, setOpen] = useState<Project | null>(fromHash)
+  // The address decides what is open (/projects/#id), so the browser's and the
+  // phone's own Back button close a project instead of leaving the page.
+  const { pathname, search, hash, state } = useLocation()
+  const navigate = useNavigate()
+  const open = PROJECTS.find((p) => `#${p.id}` === hash) ?? null
+  const isOpen = open !== null
+  const fromCard = Boolean((state as { fromCard?: boolean } | null)?.fromCard)
   const phone = useIsPhone()
   const [cat, setCat] = useState<Filter>('all')
   const triggerRef = useRef<HTMLElement | null>(null)
 
-  const show = useCallback((p: Project, el?: HTMLElement) => {
-    if (el) triggerRef.current = el
-    setOpen(p)
-    setHash(p.id)
-  }, [])
+  const show = useCallback(
+    (p: Project, el?: HTMLElement) => {
+      if (el) triggerRef.current = el
+      // "Next project" swaps the story in place, so one Back is always enough.
+      navigate({ pathname, search, hash: `#${p.id}` }, { replace: isOpen, state: { fromCard: isOpen ? fromCard : true } })
+    },
+    [navigate, pathname, search, isOpen, fromCard],
+  )
   const close = useCallback(() => {
-    setOpen(null)
-    setHash(null)
-  }, [])
+    if (fromCard) navigate(-1)
+    else navigate({ pathname, search }, { replace: true }) // opened from a shared link
+  }, [navigate, pathname, search, fromCard])
   // Back to the card that opened it, once the dialog has left the page.
   useEffect(() => {
-    if (open) return
+    if (isOpen) return
     const t = window.setTimeout(() => triggerRef.current?.focus({ preventScroll: true }), 0)
     return () => window.clearTimeout(t)
-  }, [open])
+  }, [isOpen])
 
   const visible = PROJECTS.filter((p) => !phone || cat === 'all' || p.cat === cat)
   const stacked = visible.filter(isStacked)
@@ -233,7 +239,7 @@ export default function ProjectsGrid() {
 
       {open && next && (
         <ProjectModal title={open.title} onClose={close}>
-          <ProjectDetail p={open} next={next} onNext={() => show(next)} />
+          <ProjectDetail p={open} next={next} onNext={() => show(next)} onBack={close} />
         </ProjectModal>
       )}
     </section>

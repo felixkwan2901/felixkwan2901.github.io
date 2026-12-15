@@ -1,16 +1,15 @@
-import { ArrowRight, ArrowUpRight, CheckCircle } from '@/components/slab'
+import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle } from '@/components/slab'
 import type { Project } from '@/data/content'
 
 /** What a project card opens: one window, picture on the left, story on the right. */
-export default function ProjectDetail({ p, next, onNext }: { p: Project; next: Project; onNext: () => void }) {
+export default function ProjectDetail({ p, next, onNext, onBack }: { p: Project; next: Project; onNext: () => void; onBack: () => void }) {
   return (
     <div className="ppanel ppanel--window">
       <div className="ppanel__bar">
-        <span className="ppanel__dots" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-        </span>
+        <button type="button" className="pdetail__back" onClick={onBack} aria-label="Back to all projects">
+          <ArrowLeft size={14} weight="bold" aria-hidden="true" />
+          Back
+        </button>
         <span className="ppanel__url">
           <span className="ppanel__url-host">kwanfelix.me</span>/projects/#{p.id}
         </span>
